@@ -3,7 +3,7 @@ Problem 3: Mini Contact Manager
 Build a simple contact manager using lists and dictionaries.
 Practice combining data structures and writing functions.
 """
-
+# pylint: disable=redefined-outer-name
 
 def create_contact(name, phone, email=""):
     """
@@ -24,7 +24,7 @@ def create_contact(name, phone, email=""):
     return {"name": name, "phone": phone, "email": email}
 
 
-def add_contact(all_contacts, name, phone, email=""):
+def add_contact(contacts, name, phone, email=""):
     """
     Add a new contact to the contacts list.
 
@@ -45,11 +45,11 @@ def add_contact(all_contacts, name, phone, email=""):
         1
     """
     data_contact = create_contact(name, phone, email)
-    all_contacts.append(data_contact)
+    contacts.append(data_contact)
     return data_contact
 
 
-def find_contact_by_name(all_contacts, name):
+def find_contact_by_name(contacts, name):
     """
     Find a contact by name (case-insensitive).
 
@@ -66,13 +66,13 @@ def find_contact_by_name(all_contacts, name):
         {'name': 'Alice', 'phone': '555-0001', 'email': ''}
     """
     target = name.lower()
-    for c in all_contacts:
+    for c in contacts:
         if c.get("name", "").lower() == target:
             return c
     return None
 
 
-def search_contacts(all_contacts, search_term):
+def search_contacts(contacts, search_term):
     """
     Search for contacts by name or phone (partial match).
 
@@ -93,13 +93,13 @@ def search_contacts(all_contacts, search_term):
     """
     term = str(search_term).lower()
     matches = []
-    for c in all_contacts:
+    for c in contacts:
         if term in c.get("name", "").lower() or term in c.get("phone", "").lower():
             matches.append(c)
     return matches
 
 
-def delete_contact(all_contacts, name):
+def delete_contact(contacts, name):
     """
     Delete a contact by name.
 
@@ -118,14 +118,14 @@ def delete_contact(all_contacts, name):
         0
     """
     target = name.lower()
-    for i, c in enumerate(all_contacts):
+    for i, c in enumerate(contacts):
         if c.get("name", "").lower() == target:
-            all_contacts.pop(i)
+            contacts.pop(i)
             return True
     return False
 
 
-def count_contacts_with_email(_all_contacts):
+def count_contacts_with_email(contacts):
     """
     Count how many contacts have an email address.
 
@@ -146,7 +146,7 @@ def count_contacts_with_email(_all_contacts):
     return sum(1 for c in contacts if c.get("email", "") != "")
 
 
-def get_all_phone_numbers(_all_contacts):
+def get_all_phone_numbers(contacts):
     """
     Extract all phone numbers from contacts.
 
@@ -167,7 +167,7 @@ def get_all_phone_numbers(_all_contacts):
     return [c.get("phone", "") for c in contacts]
 
 
-def sort_contacts_by_name(_all_contacts):
+def sort_contacts_by_name(contacts):
     """
     Return a new list of contacts sorted alphabetically by name.
 
@@ -188,7 +188,7 @@ def sort_contacts_by_name(_all_contacts):
     """
     return sorted(contacts, key=lambda c: c.get("name", "").lower())
 
-def contact_exists(_all_contacts, name):
+def contact_exists(contacts, name):
     """
     Check if a contact with the given name exists.
 
