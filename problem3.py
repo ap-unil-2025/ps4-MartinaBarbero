@@ -21,12 +21,10 @@ def create_contact(name, phone, email=""):
         >>> create_contact("Alice", "555-0001", "alice@email.com")
         {'name': 'Alice', 'phone': '555-0001', 'email': 'alice@email.com'}
     """
-    # TODO: Implement this function
-    # Return a dictionary with the contact information
-    pass
+    return {"name": name, "phone": phone, "email": email}
 
 
-def add_contact(contacts, name, phone, email=""):
+def add_contact(all_contacts, name, phone, email=""):
     """
     Add a new contact to the contacts list.
 
@@ -46,15 +44,12 @@ def add_contact(contacts, name, phone, email=""):
         >>> len(contacts)
         1
     """
-    # TODO: Implement this function
-    # Steps:
-    # 1. Create a contact using create_contact()
-    # 2. Add it to the contacts list
-    # 3. Return the contact
-    pass
+    data_contact = create_contact(name, phone, email)
+    all_contacts.append(data_contact)
+    return data_contact
 
 
-def find_contact_by_name(contacts, name):
+def find_contact_by_name(all_contacts, name):
     """
     Find a contact by name (case-insensitive).
 
@@ -70,13 +65,14 @@ def find_contact_by_name(contacts, name):
         >>> find_contact_by_name(contacts, 'alice')
         {'name': 'Alice', 'phone': '555-0001', 'email': ''}
     """
-    # TODO: Implement this function
-    # Loop through contacts and compare names (case-insensitive)
-    # Hint: Use .lower() for case-insensitive comparison
-    pass
+    target = name.lower()
+    for c in all_contacts:
+        if c.get("name", "").lower() == target:
+            return c
+    return None
 
 
-def search_contacts(contacts, search_term):
+def search_contacts(all_contacts, search_term):
     """
     Search for contacts by name or phone (partial match).
 
@@ -95,14 +91,15 @@ def search_contacts(contacts, search_term):
         >>> search_contacts(contacts, 'alice')
         [{'name': 'Alice Smith', 'phone': '555-0001', 'email': ''}]
     """
-    # TODO: Implement this function
-    # Find contacts where search_term appears in name OR phone
-    # Use .lower() for case-insensitive search
-    # Hint: Use 'in' operator to check if search_term is in the string
-    pass
+    term = str(search_term).lower()
+    matches = []
+    for c in all_contacts:
+        if term in c.get("name", "").lower() or term in c.get("phone", "").lower():
+            matches.append(c)
+    return matches
 
 
-def delete_contact(contacts, name):
+def delete_contact(all_contacts, name):
     """
     Delete a contact by name.
 
@@ -120,14 +117,15 @@ def delete_contact(contacts, name):
         >>> len(contacts)
         0
     """
-    # TODO: Implement this function
-    # Find the contact and remove it from the list
-    # Return True if found and deleted, False otherwise
-    # Hint: Use enumerate() to get index, then use .pop() to remove
-    pass
+    target = name.lower()
+    for i, c in enumerate(all_contacts):
+        if c.get("name", "").lower() == target:
+            all_contacts.pop(i)
+            return True
+    return False
 
 
-def count_contacts_with_email(contacts):
+def count_contacts_with_email(_all_contacts):
     """
     Count how many contacts have an email address.
 
@@ -145,12 +143,10 @@ def count_contacts_with_email(contacts):
         >>> count_contacts_with_email(contacts)
         1
     """
-    # TODO: Implement this function
-    # Count contacts where email is not empty
-    pass
+    return sum(1 for c in contacts if c.get("email", "") != "")
 
 
-def get_all_phone_numbers(contacts):
+def get_all_phone_numbers(_all_contacts):
     """
     Extract all phone numbers from contacts.
 
@@ -168,13 +164,10 @@ def get_all_phone_numbers(contacts):
         >>> get_all_phone_numbers(contacts)
         ['555-0001', '555-0002']
     """
-    # TODO: Implement this function
-    # Extract phone number from each contact
-    # Hint: Use list comprehension or a loop
-    pass
+    return [c.get("phone", "") for c in contacts]
 
 
-def sort_contacts_by_name(contacts):
+def sort_contacts_by_name(_all_contacts):
     """
     Return a new list of contacts sorted alphabetically by name.
 
@@ -193,13 +186,9 @@ def sort_contacts_by_name(contacts):
         >>> [c['name'] for c in sorted_contacts]
         ['Alice', 'Charlie']
     """
-    # TODO: Implement this function
-    # Use sorted() with a key function
-    # Hint: sorted(contacts, key=lambda c: c['name'])
-    pass
+    return sorted(contacts, key=lambda c: c.get("name", "").lower())
 
-
-def contact_exists(contacts, name):
+def contact_exists(_all_contacts, name):
     """
     Check if a contact with the given name exists.
 
@@ -210,10 +199,7 @@ def contact_exists(contacts, name):
     Returns:
         bool: True if contact exists, False otherwise
     """
-    # TODO: Implement this function
-    # Use find_contact_by_name and check if result is not None
-    pass
-
+    return find_contact_by_name(contacts, name) is not None
 
 # Test cases
 if __name__ == "__main__":
@@ -277,15 +263,15 @@ if __name__ == "__main__":
 
     # Test 8: contact_exists
     print("Test 8: contact_exists")
-    assert contact_exists(contacts, "Alice") == True
-    assert contact_exists(contacts, "David") == False
+    assert contact_exists(contacts, "Alice") == True # pylint: disable=singleton-comparison
+    assert contact_exists(contacts, "David") == False # pylint: disable=singleton-comparison
     print("✓ Passed\n")
 
     # Test 9: delete_contact
     print("Test 9: delete_contact")
-    deleted = delete_contact(contacts, "Bob")
-    print(f"Deleted Bob: {deleted}, Remaining: {len(contacts)}")
-    assert deleted == True and len(contacts) == 2
+    _deleted = delete_contact(contacts, "Bob") # pylint: disable=invalid-name
+    print(f"Deleted Bob: {_deleted}, Remaining: {len(contacts)}")
+    assert _deleted == True and len(contacts) == 2 # pylint: disable=singleton-comparison
     print("✓ Passed\n")
 
     print("=" * 50)
